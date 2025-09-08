@@ -12,6 +12,7 @@ export default function RegisterPage() {
     const [step, setStep] = useState(1); // 1 for details, 2 for OTP
     const [loading, setLoading] = useState(false);
     const router = useRouter();
+     const [showPassword, setShowPassword] = useState(false);
 
     const handleChange = (e) => {
         setUser({ ...user, [e.target.name]: e.target.value });
@@ -90,7 +91,21 @@ export default function RegisterPage() {
                         </div>
                         <div className='flex flex-col gap-1'>
                             <label htmlFor="password" className='text-sm'>Password</label>
-                            <input className='outline-none border-2 border-gray-200 rounded-lg p-[1vw] w-60' name='password' value={user.password} onChange={handleChange} type="text" placeholder='Enter your password' required />
+                            <div className="relative mb-6">
+                                <input className='outline-none border-2 border-gray-200 rounded-lg p-[1vw] w-60' name='password' value={user.password} onChange={handleChange} type={showPassword ? "text" : "password"} placeholder='Enter your password' required />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500"
+                                >
+                                    {/* Eye icon */}
+                                    {showPassword ? (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+                                    ) : (
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" x2="22" y1="2" y2="22" /></svg>
+                                    )}
+                                </button>
+                            </div>
                         </div>
                         {/* <input name="email" className="w-full p-2 mb-4 border rounded" placeholder="Email" value={user.email} onChange={handleChange} required />
                         <input name="username" className="w-full p-2 mb-4 border rounded" placeholder="Username" value={user.username} onChange={handleChange} required />
@@ -110,9 +125,9 @@ export default function RegisterPage() {
                         </div>
                         {/* <input className="w-full p-2 mb-4 border rounded" placeholder="Enter OTP" value={otp} onChange={e => setOtp(e.target.value)} required /> */}
                         <div className=' flex gap-3 flex-col'>
-                        <button type="submit" disabled={loading} className="text-white text-base rounded-lg w-60 py-[1vh] bg-red-400">
-                            {loading ? "Verifying..." : "Create Account"}
-                        </button>
+                            <button type="submit" disabled={loading} className="text-white text-base rounded-lg w-60 py-[1vh] bg-red-400">
+                                {loading ? "Verifying..." : "Create Account"}
+                            </button>
                         </div>
                     </div>
                 )}

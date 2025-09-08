@@ -13,6 +13,7 @@ export default function ForgotPasswordPage() {
     const [loading, setLoading] = useState(false);
     const router = useRouter();
     const [tempToken, setTempToken] = useState("");
+     const [showPassword, setShowPassword] = useState(false);
 
     // Step 1: User submits email to receive OTP
     const handleSendOtp = async (e) => {
